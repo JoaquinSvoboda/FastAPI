@@ -1,6 +1,14 @@
 from fastapi import FastAPI
 import zoneinfo
 from datetime import datetime
+from pydantic import BaseModel
+
+class Customer(BaseModel):
+    name: str
+    description: str | None = None
+    email: str
+    age: int
+
 
 app = FastAPI() #Esto crea una instancia de la aplicación web.
 
@@ -35,3 +43,6 @@ async def time(iso_code: str):
     tz = zoneinfo.ZoneInfo(timezone_str)
     return {"time": datetime.now(tz)}
 
+@app.get("/customers")
+async def create_customer(customer_data: Customer):
+    return customer_data
