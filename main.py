@@ -43,6 +43,6 @@ async def time(iso_code: str):
     tz = zoneinfo.ZoneInfo(timezone_str)
     return {"time": datetime.now(tz)}
 
-@app.get("/customers")
+@app.post("/customers")
 async def create_customer(customer_data: Customer):
     return customer_data
